@@ -1,0 +1,1 @@
+{"schema_version":1,"workload":"primes","parameters":{"limit":100},"backend":"process","resources":{"cpu_cores":1,"memory_mb":128,"slots":1},"timeout_seconds":30}

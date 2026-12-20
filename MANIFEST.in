@@ -1,0 +1,14 @@
+include README.md LICENSE SECURITY.md CONTRIBUTING.md CHANGELOG.md
+include START_ICD.cmd
+recursive-include scripts *.ps1 *.py
+recursive-include docs *.md *.json *.txt
+exclude docs/MASTER_DIRECTIVE.md docs/PLAN.md docs/RELEASE_PLAN.md
+recursive-include examples *.json
+recursive-include examples/trusted_plugin *.py *.toml
+include studio/package.json studio/package-lock.json studio/tsconfig.json studio/index.html
+include studio/vite.config.ts studio/vitest.config.ts studio/playwright.config.ts
+recursive-include studio/src *.ts *.tsx *.css
+recursive-include studio/e2e *.ts *.py
+prune studio/node_modules
+prune studio/test-results
+recursive-include src/icd/static *

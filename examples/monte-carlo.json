@@ -1,0 +1,1 @@
+{"schema_version":1,"workload":"monte_carlo","parameters":{"samples":10000,"seed":42},"project":"numerics","backend":"process"}

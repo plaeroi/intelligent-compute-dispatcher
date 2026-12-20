@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 124 Stepping 0, AuthenticAMD",
+    "logical_cpus": 12,
+    "python": "3.14.3"
+  },
+  "workload": "cpu",
+  "parameters": {
+    "iterations": 1000000
+  },
+  "worker_count": 2,
+  "job_count": 4,
+  "trials": 3,
+  "validated_outputs": true,
+  "time_basis": "monotonic; includes process startup and orchestration; excludes submission",
+  "sequential": {
+    "samples_seconds": [
+      2.6965683000016725,
+      2.49780969999847,
+      2.328800500006764
+    ],
+    "median_seconds": 2.49780969999847,
+    "population_stdev_seconds": 0.15030422684607386,
+    "throughput_jobs_per_second": 1.6014030212159278,
+    "attempt_duration_median_seconds": 0.6000083000035374
+  },
+  "parallel": {
+    "samples_seconds": [
+      1.3612295000057202,
+      1.3659963999962201,
+      1.390160000009928
+    ],
+    "median_seconds": 1.3659963999962201,
+    "population_stdev_seconds": 0.012664810090409958,
+    "throughput_jobs_per_second": 2.9282654039286404,
+    "attempt_duration_median_seconds": 0.6648968500012415
+  }
+}

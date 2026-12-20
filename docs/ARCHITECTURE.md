@@ -1,0 +1,21 @@
+# Architecture and recovery
+
+The synchronous Dispatcher combines immutable validated contracts, deterministic scheduling, advisory resources, SQLite and bounded execution. The API owns a scheduling thread; Studio polls authenticated data and supports bounded event streams. `icd schemas` exports versioned input/audit JSON schemas.
+
+Successful lifecycle: CREATED → VALIDATED → QUEUED → ADMITTED → STARTING → RUNNING → SUCCEEDED. Worker readiness precedes RUNNING. Active cancellation enters CANCELLING and acknowledges CANCELLED only after execution returns or the child exits. Retries create separate attempts with persisted exponential backoff and deterministic jitter. Global deadlines also expire dependency, capacity and retry waits without creating attempts.
+
+Inline execution runs on the dispatch caller. Threads use a bounded executor with cooperative cancellation. Processes use fresh interpreters, bounded JSON transport, readiness handshakes and actual PID/attempt health. Cancellation requests a checkpoint, then escalates to terminate/kill and waits for exit. Windows Job Objects use KILL_ON_JOB_CLOSE; POSIX workers use new sessions and process-group cleanup. A lifetime pipe detects owner loss. These manage ordinary process families; they provide neither hostile-code isolation nor CPU/memory quotas.
+
+SQLite schema 6 stores jobs, events, attempts, decisions, retry wakeups, provenance, measured observations, workers, artifacts, settings and bounded metric samples. Future schema versions fail closed. One OS file lock owns a workspace. WAL and FULL synchronous mode accompany BEGIN IMMEDIATE transactions and nested savepoints. Admission commits before worker launch. Completion atomically records attempt, provenance, output reference, event and state. Tests inject storage failures and real process exits around commit boundaries.
+
+SHA-256 artifacts are validated, flushed and atomically published before successful jobs reference them. Identical immutable content is verified and reused. Interrupted publication may leave unreachable content. Explicit collection protects all durable input/output references and pins, rejects symlinks, defaults to dry run and a 24-hour grace period. JSON, finite CSV and numeric NPY are bounded to 16 MiB. NPY headers are validated before allocation; pickle/object arrays are rejected.
+
+Recovery preserves terminal results and reconciles abandoned attempts through RECOVERING. It never assumes missing workers succeeded, adopts no old worker, and preserves cancellation and retry budgets. Retry timestamps survive restart. Deadlines require a reasonably accurate wall clock. External side effects and exactly-once semantics are outside scope.
+
+Unrecoverable storage failures stop dispatch and reject mutations with DISPATCHER_RECOVERY_REQUIRED. Cleanup signals all workers and releases the workspace owner even if journaling fails. Correct storage and reopen to reconcile. Artifact publication errors fail the affected job while unrelated healthy work proceeds.
+
+FIFO backfills eligible work; priority orders descending priority; shortest uses estimates; best fit maximizes normalized requested resources; aging increases preference; fair share charges estimated core-seconds per project. Stable ties use submission order. Aging/fair-share stop backfill behind selected ready jobs awaiting capacity; fair-share prioritizes oldest waits over 60 seconds. Progress assumes finite conforming execution. Other policies can starve low-preference work.
+
+Queue positions include waiting jobs and active retryable jobs, preserving retry space. Capacity changes cannot invalidate individual requests or aggregate active reservations. Plugins are scoped to a workspace and explicitly allowed installed icd.workloads factories. Disabling a plugin used by nonterminal work is rejected.
+
+Monotonic measurements separate scheduling, admission, queue wait, startup, computation and cleanup. Restored queue waits are marked estimates; abandoned computation stays unknown. Process peak memory is distinct from reservations and optional host CPU/memory. Admission/completion snapshots expose short jobs; metric/attempt response windows are bounded to 1,000. Durable job/event journals require workspace retention management.
