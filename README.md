@@ -1,5 +1,21 @@
 # Intelligent Compute Dispatcher
 
+Researchers sharing local compute capacity can start with this **release candidate**. Schedule trusted local workloads with resource admission, persistent job state, retries and cancellation.
+
+[Release notes](RELEASE_NOTES.md) · [Wider ecosystem and tested integrations](ECOSYSTEM.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
+
+## First run and checks
+
+From a clean checkout with Python 3.14 in an activated virtual environment, run the following commands. Use a fresh working directory for examples that write results.
+
+~~~shell
+python -m pip install -e ".[dev,api,metrics]"
+icd submit examples/primes.json --wait
+python -m pytest -q
+~~~
+
+Plugins run trusted code. Admission accounting does not enforce OS quotas. Keep the authenticated API local.
+
 ICD runs registered scientific computations in a local, durable workspace. It provides a Python SDK, JSON CLI, optional authenticated loopback API, and React monitoring Studio. Version **0.1.0rc1** is a local preview for trusted workloads. See [Studio notices](THIRD_PARTY_NOTICES.txt). See the [verification report](docs/READINESS.md) for measured evidence and platform limits.
 
 ## Install on Windows

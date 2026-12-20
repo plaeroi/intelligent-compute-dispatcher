@@ -11,3 +11,7 @@ Process cancellation is confirmed after exit. Cancellation checkpoints do not in
 One OS file lock owns a workspace. SQLite uses WAL and FULL synchronous mode. Operational event/attempt journals remain durable and can grow; host metric history is capped at 1,000 samples and metrics responses at 1,000 attempts. CLI application logs rotate at 2 MiB with three backups; access logging is disabled. Archive whole closed workspaces for retention. Avoid shared/network-drive SQLite workspaces.
 
 Report vulnerabilities privately to the repository owner; no public reporting address has been configured. Do not include tokens or proprietary artifact contents. No external side-effect execution or exactly-once guarantee is provided. Recovery never infers success from a disappeared worker.
+
+## Private disclosure on GitHub
+
+Use **Security → Report a vulnerability** when available. If the option is unavailable, request a private contact without describing the issue publicly. Include affected versions, impact and a small synthetic reproduction. Remove credentials, local account names and proprietary model data.
